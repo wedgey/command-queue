@@ -7,7 +7,7 @@ SSH hosts, and in devcontainers, and it shows every run in one Orca panel.
 
 [Open in Orca](https://orca.dev/plugins/wedgey.command-queue?catalog=community)
 
-![The Command Queue panel in Orca with test runs in progress and one run waiting](assets/screenshots/01-queue-window-dark.png)
+![The Command Queue panel with test runs from a laptop, an SSH build box and a devcontainer sharing one queue](assets/screenshots/listing-queue.png)
 
 ## Why
 
@@ -48,8 +48,8 @@ example DevPod workspaces) and remote build machines.
 
 | | |
 |---|---|
-| ![Queue tab with progress bars for running tests](assets/screenshots/03-queue-panel.png) | ![Lanes tab with built-in and custom lanes](assets/screenshots/04-lanes-panel.png) |
-| ![Settings tab with queue scope and slot counts](assets/screenshots/05-settings-panel.png) | ![Orca status bar with the queue item](assets/screenshots/06-status-bar.png) |
+| ![Lanes tab with the tests, e2e and docker-build lanes](assets/screenshots/panel-lanes.png) | ![Hosts tab with a laptop, an SSH build box and a DevPod devcontainer](assets/screenshots/panel-hosts.png) |
+| ![Settings tab with queue scope and slot counts](assets/screenshots/panel-settings.png) | ![Queue tab in the light theme](assets/screenshots/panel-queue-light.png) |
 
 ## What this plugin can do on your machine
 
@@ -113,8 +113,8 @@ orca plugin dev watch .  # load into Orca and stream logs
 
 Rebuild and commit `dist/cli.mjs` when you change `src/`.
 
-`scripts/capture-screenshots.sh` makes the listing screenshots. It starts demo runs in a temporary
-`demo-shop` repo and captures them with `orca plugin shot`.
+`scripts/capture-screenshots.sh` makes the screenshots. It draws the panel from the mock data in
+`src/panel/panel.check.ts` with `orca plugin shot --scenario`, so no real host or project shows.
 
 ## License
 
