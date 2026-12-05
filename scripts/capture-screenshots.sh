@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Stages demo queue runs in a throwaway "demo-shop" repo and captures listing screenshots with `orca plugin shot`.
 # Run on a desktop Orca (not `orca serve`) with this folder loaded: `orca plugin dev load . --approve <fingerprint>`.
-# Hide or minimize the Orca window first: --theme and --act only apply while it is hidden.
+# Minimize the Orca window first: --theme and --act only apply while it is hidden.
+# The script adds a throwaway "demo-shop" repo to Orca and opens it, because panel shots need an open workspace.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,8 +13,8 @@ mkdir -p "$OUT"
 command -v orca >/dev/null || { echo "orca CLI not on PATH" >&2; exit 1; }
 [ -f "$ROOT/dist/cli.mjs" ] || (cd "$ROOT" && npm run build:cli)
 
-DEMO="$(mktemp -d)/demo-shop"
-mkdir -p "$DEMO"
+DEMO="/tmp/demo-shop"
+rm -rf "$DEMO" && mkdir -p "$DEMO"
 cp "$ROOT/scripts/demo-run.mjs" "$DEMO/"
 cat >"$DEMO/package.json" <<'JSON'
 {
@@ -27,9 +28,15 @@ cat >"$DEMO/package.json" <<'JSON'
   }
 }
 JSON
+(cd "$DEMO" && git init -q -b main && git add -A && git -c user.name=demo -c user.email=demo@example.com commit -qm init)
+orca repo add --path "$DEMO" --json >/dev/null
+orca worktree activate --worktree "path:$DEMO" --json >/dev/null
 
 PIDS=()
-cleanup() { for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null || true; done; }
+cleanup() {
+  for p in "${PIDS[@]}"; do kill "$p" 2>/dev/null || true; done
+  orca repo hide --repo "path:$DEMO" --json >/dev/null 2>&1 || true
+}
 trap cleanup EXIT
 
 queue() { (cd "$DEMO" && node "$ROOT/dist/cli.mjs" run "$@" >/dev/null 2>&1) & PIDS+=("$!"); sleep 1; }
@@ -42,7 +49,11 @@ queue --queue=e2e --slots=1 --priority=gate -- npm run test:e2e
 echo "Demo runs started; waiting ${WAIT}s for progress..."
 sleep "$WAIT"
 
-shot() { orca plugin shot "$KEY" "$@" --json; }
+shot() {
+  local res
+  res="$(orca plugin shot "$KEY" "$@" --json)" || { echo "$res" >&2; exit 1; }
+  echo "$res" | node -e 'const r=JSON.parse(require("fs").readFileSync(0,"utf8")).result; console.log(`${r.path} ${r.width}x${r.height}`); if (r.themeApplied === false) { console.error(`Theme not applied: ${r.themeReason}. Minimize the Orca window and run again.`); process.exit(1) }'
+}
 shot --window --theme dark --out "$OUT/01-queue-window-dark.png"
 shot --window --theme light --out "$OUT/02-queue-window-light.png"
 shot --panel queue --width 480 --theme dark --out "$OUT/03-queue-panel.png"
