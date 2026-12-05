@@ -10,6 +10,33 @@
     "url": "https://github.com/wedgey"
   },
   "repository": "https://github.com/wedgey/command-queue",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/listing-queue.png",
+      "alt": "Queue tab: test, e2e and docker-build runs from a laptop, an SSH build box and a devcontainer share one queue, with progress bars, a failed test, a stalled run and waiting runs",
+      "caption": "Runs from every host in one queue"
+    },
+    {
+      "path": "assets/screenshots/listing-hosts.png",
+      "alt": "Hosts tab: a local laptop, an SSH build box through a tunnel and a DevPod devcontainer, all online, with a Staging host group",
+      "caption": "Local, SSH and devcontainer hosts"
+    },
+    {
+      "path": "assets/screenshots/listing-lanes.png",
+      "alt": "Lanes tab: the built-in tests and e2e lanes with their command prefixes, and a custom docker-build lane",
+      "caption": "Built-in and custom lanes"
+    },
+    {
+      "path": "assets/screenshots/listing-settings.png",
+      "alt": "Settings tab: agent hooks for Claude Code, Codex and Antigravity on each host, queue scope and queue limits",
+      "caption": "Agent hooks, queue scope and limits"
+    },
+    {
+      "path": "assets/screenshots/listing-queue-light.png",
+      "alt": "Queue tab in the light theme",
+      "caption": "Light theme"
+    }
+  ],
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.248"
