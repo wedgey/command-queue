@@ -29,8 +29,9 @@ cat >"$DEMO/package.json" <<'JSON'
 }
 JSON
 (cd "$DEMO" && git init -q -b main && git add -A && git -c user.name=demo -c user.email=demo@example.com commit -qm init)
-orca repo add --path "$DEMO" --json >/dev/null
-orca worktree activate --worktree "path:$DEMO" --json >/dev/null
+step() { local out; echo "-> $*"; out="$("$@" 2>&1)" || { echo "$out" >&2; echo "FAILED: $*" >&2; exit 1; }; }
+orca repo list --json | grep -q "\"$DEMO\"" || step orca repo add --path "$DEMO" --json
+step orca worktree activate --worktree "path:$DEMO" --json
 
 PIDS=()
 cleanup() {
@@ -51,7 +52,8 @@ sleep "$WAIT"
 
 shot() {
   local res
-  res="$(orca plugin shot "$KEY" "$@" --json)" || { echo "$res" >&2; exit 1; }
+  echo "-> shot $*"
+  res="$(orca plugin shot "$KEY" "$@" --json 2>&1)" || { echo "$res" >&2; echo "FAILED: shot $*" >&2; exit 1; }
   echo "$res" | node -e 'const r=JSON.parse(require("fs").readFileSync(0,"utf8")).result; console.log(`${r.path} ${r.width}x${r.height}`); if (r.themeApplied === false) { console.error(`Theme not applied: ${r.themeReason}. Minimize the Orca window and run again.`); process.exit(1) }'
 }
 shot --window --theme dark --out "$OUT/01-queue-window-dark.png"
