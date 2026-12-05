@@ -1,12 +1,19 @@
 #!/usr/bin/env bash
 # Captures listing screenshots from the mock scenarios in src/panel/panel.check.ts (no real hosts, repos or runs).
-# Needs a desktop Orca with its window minimized, and macOS `sips` for the 1600x1000 listing canvas.
+# macOS only: hides Orca while it shoots (scenario shots refuse a visible window) and pads with `sips`.
+# You can run it from Orca's own terminal. macOS may ask once to let your terminal control System Events.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/assets/screenshots"
 mkdir -p "$OUT"
 command -v orca >/dev/null || { echo "orca CLI not on PATH" >&2; exit 1; }
+
+APP="${ORCA_APP_NAME:-Orca}"
+orca_visible() { osascript -e "tell application \"System Events\" to set visible of process \"$APP\" to $1" >/dev/null; }
+trap 'orca_visible true' EXIT
+orca_visible false
+sleep 1
 
 shoot() {
   local scenario="$1" theme="$2" bg="$3"
