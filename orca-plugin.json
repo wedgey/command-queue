@@ -13,7 +13,7 @@
   "screenshots": [
     {
       "path": "assets/screenshots/listing-queue.png",
-      "alt": "Queue tab: test, e2e and docker-build runs from a laptop, an SSH build box and a devcontainer share one queue, with progress bars, a failed test, a stalled run and waiting runs",
+      "alt": "Queue tab: runs from a laptop, an SSH build box and a devcontainer share one queue, with progress bars, a failure, a stalled run and waiting runs",
       "caption": "Runs from every host in one queue"
     },
     {
