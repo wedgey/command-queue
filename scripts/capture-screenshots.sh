@@ -13,7 +13,7 @@ mkdir -p "$OUT"
 command -v orca >/dev/null || { echo "orca CLI not on PATH" >&2; exit 1; }
 [ -f "$ROOT/dist/cli.mjs" ] || (cd "$ROOT" && npm run build:cli)
 
-DEMO="/tmp/demo-shop"
+DEMO="$(cd /tmp && pwd -P)/demo-shop"
 rm -rf "$DEMO" && mkdir -p "$DEMO"
 cp "$ROOT/scripts/demo-run.mjs" "$DEMO/"
 cat >"$DEMO/package.json" <<'JSON'
