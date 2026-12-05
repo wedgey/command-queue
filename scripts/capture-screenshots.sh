@@ -20,8 +20,8 @@ shoot() {
   local panel="$OUT/panel-$scenario.png" listing="$OUT/listing-$scenario.png"
   echo "-> $scenario"
   orca plugin shot "$ROOT" --scenario "$scenario" --theme "$theme" --width 560 --height 940 --out "$panel" --json
-  # Listing screenshots must be at least 1280x800, so the panel sits centred on a 1600x1000 canvas.
-  sips --padToHeightWidth 1000 1600 --padColor "$bg" "$panel" --out "$listing" >/dev/null
+  # Listing screenshots must be at least 1280x800, so the panel sits centred on a 1920x1200 canvas.
+  sips --padToHeightWidth 1200 1920 --padColor "$bg" "$panel" --out "$listing" >/dev/null
   sips -g pixelWidth -g pixelHeight "$listing" | tail -2
 }
 

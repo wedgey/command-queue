@@ -4,7 +4,7 @@ import type { HostSnapshot, OutputProgress, QueueConfig, QueueGroupSnapshot, Que
 import type { PanelStatePayload } from '../protocol.ts'
 
 // Mock fleet for listing screenshots: `orca plugin shot . --scenario <name>` draws the panel from this data only.
-const NOW = Date.UTC(2026, 11, 5, 15, 30)
+const NOW = Date.now()
 const MIN = 60_000
 const GB_KB = 1024 * 1024
 
