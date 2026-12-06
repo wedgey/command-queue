@@ -1,5 +1,7 @@
 # Command Queue for Orca
 
+> **This repository moved.** Command Queue now lives in [wedgey/orca-plugins](https://github.com/wedgey/orca-plugins/tree/main/plugins/command-queue), at `plugins/command-queue`, with its full history. This repository is archived and gets no more changes.
+
 Run many coding agents in parallel without overloading your machine. Command Queue is an
 [Orca](https://github.com/stablyai/orca) plugin that puts heavy commands (test suites, typechecks,
 builds, e2e runs) into a queue with a fixed number of slots. It works on your local machine, on
